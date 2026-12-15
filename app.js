@@ -3,6 +3,18 @@
   var S = D.student;
   var gap = D.gaps[0];
   var qi = 0;
+  var round = [];
+  var practiceBySkill = Object.create(null);
+  var lastBySkill = Object.create(null);
+  var skillById = Object.create(null);
+  var recentKey = "basecase-practice-last-v1";
+  try { Object.assign(lastBySkill, JSON.parse(sessionStorage.getItem(recentKey) || "{}")); }
+  catch (_) { /* In-memory history still works if storage is unavailable. */ }
+  D.catalog.skills.forEach(function (skill) { skillById[skill.id] = skill; });
+  (window.PRACTICE || []).forEach(function (q) {
+    if (!practiceBySkill[q.skill]) practiceBySkill[q.skill] = [];
+    practiceBySkill[q.skill].push(q);
+  });
   var answered = false;
 
   function $(id) { return document.getElementById(id); }
@@ -43,38 +55,110 @@
     $("start-skill").textContent = gap.name;
     $("start-skillid").textContent = gap.skill + " \u00B7 " + track(gap.track) + " \u00B7 level " + gap.level;
     $("start-why").textContent = D.start_why;
-    $("start-check").textContent = D.check.questions + " questions \u00B7 about " + D.check.minutes + " minutes";
     $("start-foot").textContent = "First sitting " + S.first + " \u00B7 last " + S.last;
   }
 
   /* ---------- 2. question ---------- */
 
+  function buildTopicPicker() {
+    var picker = $("topic-tracks");
+    D.catalog.tracks.forEach(function (track) {
+      var group = document.createElement("details");
+      group.className = "topic-group";
+      group.name = "basecase-tracks";
+      var title = document.createElement("summary");
+      var titleText = document.createElement("strong");
+      titleText.textContent = track.name;
+      var count = document.createElement("span");
+      count.className = "track-count";
+      count.textContent = track.skills.length + " skills";
+      title.append(titleText, count);
+      group.appendChild(title);
+      var list = document.createElement("div");
+      list.className = "topic-list";
+      track.skills.forEach(function (id) {
+        var button = document.createElement("button");
+        button.className = "topic-button";
+        button.type = "button";
+        button.dataset.skill = id;
+        button.textContent = skillById[id].name;
+        button.disabled = !practiceBySkill[id] || practiceBySkill[id].length !== 20;
+        if (button.disabled) button.textContent += " (in progress)";
+        button.addEventListener("click", function () { startRound(id); });
+        list.appendChild(button);
+      });
+      group.appendChild(list);
+      picker.appendChild(group);
+    });
+    var ready = Object.keys(practiceBySkill).filter(function (id) { return practiceBySkill[id].length === 20; }).length;
+    $("topic-preview-note").hidden = ready === D.catalog.skills.length;
+    $("topic-preview-note").textContent = "Work-in-progress preview: " + ready + " of " + D.catalog.skills.length + " skill banks ready.";
+  }
+
+  function shuffle(values, limit) {
+    var a = values.slice();
+    var n = limit == null ? a.length : limit;
+    for (var i = 0; i < n; i++) {
+      var j = i + Math.floor(Math.random() * (a.length - i));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a.slice(0, n);
+  }
+
+  function startRound(id) {
+    var bank = practiceBySkill[id];
+    if (!bank || bank.length !== 20) return;
+    var last = Array.isArray(lastBySkill[id]) ? lastBySkill[id] : [];
+    var count = D.check.questions;
+    var newItems = bank.filter(function (q) { return last.indexOf(q.id) < 0; });
+    var selected = shuffle(newItems.length >= count ? newItems : bank, count);
+    lastBySkill[id] = selected.map(function (q) { return q.id; });
+    try { sessionStorage.setItem(recentKey, JSON.stringify(lastBySkill)); }
+    catch (_) { /* Keep the in-memory copy when session storage is unavailable. */ }
+    round = selected.map(function (q) {
+      return { question: q, options: shuffle(q.options) };
+    });
+    qi = 0;
+    renderQuestion();
+  }
+
   function renderQuestion() {
-    var q = D.questions[qi];
+    var q = round[qi].question;
     answered = false;
-    $("q-count").textContent = "Question " + (qi + 1) + " of " + D.questions.length;
+    $("q-count").textContent = "Question " + (qi + 1) + " of " + round.length;
     $("q-item").textContent = q.id;
-    $("q-skill").textContent = q.skill + " \u00B7 " + gap.name + " \u00B7 level " + q.level;
+    $("q-skill").textContent = skillById[q.skill].name;
 
     var prog = $("q-progress");
     prog.innerHTML = "";
-    for (var i = 0; i < D.questions.length; i++) {
+    for (var i = 0; i < round.length; i++) {
       var seg = document.createElement("div");
       seg.className = "seg" + (i <= qi ? " done" : "");
       prog.appendChild(seg);
     }
 
     $("q-stem").textContent = q.stem;
-    $("q-code").textContent = q.code;
-    $("q-code").hidden = !q.code;
+    var code = q.code;
+    var fixture = "";
+    if (/^DBS_/.test(q.skill) && /^\w+ \([^\n]*(?:row|shown)[^\n]*\)\n/i.test(code)) {
+      var queryAt = code.search(/\n\n(?=(?:SELECT|WITH|EXPLAIN)\b)/i);
+      fixture = queryAt < 0 ? code : code.slice(0, queryAt);
+      code = queryAt < 0 ? "" : code.slice(queryAt + 2);
+    }
+    $("q-data").hidden = !fixture;
+    $("q-data").open = false;
+    $("q-fixture").textContent = fixture;
+    $("q-code").textContent = code;
+    $("q-code").hidden = !code;
     $("q-prompt").textContent = q.prompt;
+    $("q-output-key").hidden = !/^(PRG_04|PRG_05)$/.test(q.skill) || !q.options.some(function (o) { return / \/ /.test(o.text); });
 
     var box = $("q-options");
     box.innerHTML = "";
-    q.options.forEach(function (opt, idx) {
+    round[qi].options.forEach(function (opt, idx) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "opt" + (opt.mono ? " mono" : "");
+      b.className = "opt" + (opt.text.indexOf("\n") >= 0 ? " mono" : "");
       var badge = document.createElement("span");
       badge.className = "badge";
       badge.textContent = "ABCD".charAt(idx);
@@ -93,18 +177,19 @@
     fb.innerHTML = "";
     $("q-next").hidden = true;
     show("screen-question");
+    $("q-skill").focus({preventScroll: true});
   }
 
   function answer(idx) {
     if (answered) return;
     answered = true;
-    var q = D.questions[qi];
-    var chosen = q.options[idx];
+    var options = round[qi].options;
+    var chosen = options[idx];
     var buttons = $("q-options").children;
 
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].disabled = true;
-      if (q.options[i].correct) buttons[i].classList.add("correct");
+      if (options[i].correct) buttons[i].classList.add("correct");
       if (i === idx && !chosen.correct) buttons[i].classList.add("wrong");
     }
 
@@ -121,12 +206,12 @@
 
     var next = $("q-next");
     next.hidden = false;
-    next.textContent = qi === D.questions.length - 1 ? "See the result" : "Next question";
+    next.textContent = qi === round.length - 1 ? "See sample result" : "Next question";
   }
 
   function nextQuestion() {
     if (!answered) return;
-    if (qi < D.questions.length - 1) {
+    if (qi < round.length - 1) {
       qi++;
       renderQuestion();
     } else {
@@ -147,7 +232,7 @@
     $("r-skill").textContent = gap.name;
     $("r-skillid").textContent = gap.skill + " \u00B7 " + track(gap.track) + " \u00B7 level " + gap.level;
 
-    $("r-why").textContent = D.step.why;
+    $("r-why").textContent = D.step.why.replace("your six gaps", "the student’s six gaps");
 
     $("r-action").textContent = gap.action;
 
@@ -159,9 +244,8 @@
       blocks.appendChild(b);
     }
 
-    $("r-blocks-label").textContent = D.step.blocks_on + " of your " + S.gap_count + " gaps";
-    $("r-meta").textContent = D.check.questions + " of the " + D.bank.questions +
-      " questions in the bank \u00B7 about " + D.check.minutes + " minutes";
+    $("r-blocks-label").textContent = D.step.blocks_on + " of the student’s " + S.gap_count + " gaps";
+    $("r-meta").textContent = "Based on the demo student\u2019s data, not this practice round.";
 
     var after = $("r-after");
     after.innerHTML = "";
@@ -219,7 +303,6 @@
 
     $("g-focus").textContent = gap.focus;
     $("g-action").textContent = gap.action;
-    $("btn-gap-start").textContent = "Start the " + D.check.questions + " questions";
   }
 
   function mainLine(id, name, val) {
@@ -303,14 +386,25 @@
 
   /* ---------- wiring ---------- */
 
-  $("btn-start").addEventListener("click", function () { qi = 0; renderQuestion(); });
+  function goToTopics() {
+    qi = 0;
+    answered = false;
+    round = [];
+    show("screen-start");
+    $("demo-title").focus({preventScroll: true});
+  }
+
+  $("btn-sample").addEventListener("click", function () { show("screen-result"); });
+  $("btn-result-home").addEventListener("click", goToTopics);
   $("q-next").addEventListener("click", nextQuestion);
+  $("btn-q-home").addEventListener("click", goToTopics);
   $("btn-open-gap").addEventListener("click", function () { show("screen-gap"); });
-  $("btn-gap-start").addEventListener("click", function () { qi = 0; renderQuestion(); });
+  $("btn-gap-start").addEventListener("click", goToTopics);
   $("btn-gap-back").addEventListener("click", function () { show("screen-result"); });
   $("btn-report").addEventListener("click", function () { show("screen-report"); });
   $("btn-report-back").addEventListener("click", function () { show("screen-result"); });
 
+  buildTopicPicker();
   renderStart();
   renderResult();
   renderGap();
