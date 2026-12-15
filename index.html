@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basecase - student flow</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+
+  <div class="topbar">
+    <span class="brand">Basecase</span>
+    <span class="crumb" id="crumb">S169 &middot; Start</span>
+  </div>
+
+  <!-- 1. START -->
+  <section class="screen" id="screen-start">
+    <p class="label">Student</p>
+    <h1 class="title" id="start-id">Student S169</h1>
+    <p class="meta" id="start-meta"></p>
+
+    <div class="hero">
+      <div class="hero-num" id="start-mean"></div>
+      <div class="hero-side" id="start-side"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="label">Check for today</span></div>
+      <h2 class="card-title" id="start-skill"></h2>
+      <p class="skill-id" id="start-skillid"></p>
+      <p class="softbox" id="start-why"></p>
+      <p class="meta" id="start-check"></p>
+      <button class="btn" id="btn-start">Start the check</button>
+    </div>
+
+    <p class="foot" id="start-foot"></p>
+    <div class="lattice" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. QUESTION -->
+  <section class="screen" id="screen-question">
+    <div class="q-top">
+      <span class="label" id="q-count"></span>
+      <span class="label dim" id="q-item"></span>
+    </div>
+    <div class="progress" id="q-progress"></div>
+
+    <div class="card">
+      <p class="skill-label" id="q-skill"></p>
+      <p class="stem" id="q-stem"></p>
+      <pre class="code" id="q-code"></pre>
+      <p class="prompt" id="q-prompt"></p>
+      <div id="q-options"></div>
+      <div class="feedback" id="q-feedback" hidden></div>
+      <button class="btn" id="q-next" hidden>Next question</button>
+    </div>
+    <div class="lattice" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. RESULT -->
+  <section class="screen" id="screen-result">
+    <div class="hero">
+      <div class="hero-num" id="r-mean"></div>
+      <div class="hero-side" id="r-side"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="label" id="r-step"></span>
+        <span class="pill" id="r-pill"></span>
+      </div>
+      <h2 class="card-title" id="r-skill"></h2>
+      <p class="skill-id" id="r-skillid"></p>
+      <p class="softbox" id="r-why"></p>
+      <p class="action" id="r-action"></p>
+      <div class="blocks-row">
+        <div class="blocks" id="r-blocks"></div>
+        <span class="blocks-label" id="r-blocks-label"></span>
+      </div>
+      <p class="meta" id="r-meta"></p>
+      <button class="btn" id="btn-open-gap">Start</button>
+    </div>
+
+    <p class="label after-label">After this</p>
+    <div class="list" id="r-after"></div>
+
+    <div class="links"><button class="link" id="btn-report">Full report</button></div>
+    <div class="lattice" aria-hidden="true"></div>
+  </section>
+
+  <!-- 4. GAP DETAIL -->
+  <section class="screen dense" id="screen-gap">
+    <h1 class="title" id="g-title"></h1>
+    <p class="meta" id="g-meta"></p>
+
+    <h2 class="section-title">The chain</h2>
+    <div class="chain" id="g-chain"></div>
+    <p class="note" id="g-chainnote"></p>
+    <p class="note" id="g-outside"></p>
+
+    <h2 class="section-title">What clears it</h2>
+    <div class="card">
+      <p class="label">What goes wrong</p>
+      <p class="body" id="g-focus"></p>
+      <p class="label spaced">The action</p>
+      <p class="action" id="g-action"></p>
+      <button class="btn" id="btn-gap-start">Start the 6 questions</button>
+    </div>
+
+    <div class="links"><button class="link" id="btn-gap-back">Back to the result</button></div>
+    <div class="lattice" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5. REPORT -->
+  <section class="screen dense" id="screen-report">
+    <h1 class="title" id="p-id"></h1>
+    <p class="meta" id="p-meta"></p>
+
+    <div class="stats" id="p-stats"></div>
+
+    <h2 class="section-title" id="p-skills-title"></h2>
+    <div class="card tight" id="p-skills"></div>
+
+    <h2 class="section-title">Where the gaps are</h2>
+    <div class="card tight" id="p-gaps"></div>
+
+    <p class="smallprint" id="p-note"></p>
+
+    <div class="links"><button class="link" id="btn-report-back">Back to the result</button></div>
+    <div class="lattice" aria-hidden="true"></div>
+  </section>
+
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
