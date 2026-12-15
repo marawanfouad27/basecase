@@ -16,8 +16,20 @@
 
   <!-- 1. START -->
   <section class="screen" id="screen-start">
-    <p class="label">Student</p>
-    <h1 class="title" id="start-id">Student S169</h1>
+    <div class="demo-intro">
+      <h1 class="title" id="demo-title" tabindex="-1">Choose a skill to practice</h1>
+      <p class="body">Open a track and pick a skill. Each round draws 3 questions at random from that skill.</p>
+    </div>
+    <p id="topic-preview-note" class="meta" hidden></p>
+    <div id="topic-tracks" class="topic-tracks" aria-label="Practice tracks"></div>
+    <div class="sample-intro">
+      <h2 class="title">Sample gap report</h2>
+      <p class="body">Explore a demo student's learning gaps. Your practice answers don't change this example.</p>
+      <button type="button" class="link" id="btn-sample">View sample result</button>
+    </div>
+
+    <p class="label">Demo student</p>
+    <h2 class="title" id="start-id">Student S169</h2>
     <p class="meta tight" id="start-meta"></p>
     <p class="foot" id="start-foot"></p>
 
@@ -27,12 +39,10 @@
     </div>
 
     <div class="card">
-      <div class="card-head"><span class="label">Check for today</span></div>
+      <div class="card-head"><span class="label">Sample recommendation</span></div>
       <h2 class="card-title" id="start-skill"></h2>
       <p class="skill-id" id="start-skillid"></p>
       <p class="softbox" id="start-why"></p>
-      <p class="meta" id="start-check"></p>
-      <button class="btn" id="btn-start">Start the check</button>
     </div>
 
     <div class="lattice" aria-hidden="true"></div>
@@ -40,6 +50,7 @@
 
   <!-- 2. QUESTION -->
   <section class="screen" id="screen-question">
+    <button type="button" class="link q-home" id="btn-q-home"><span aria-hidden="true">&larr;</span> Back to main screen</button>
     <div class="q-top">
       <span class="label" id="q-count"></span>
       <span class="label dim" id="q-item"></span>
@@ -47,10 +58,15 @@
     <div class="progress" id="q-progress"></div>
 
     <div class="card">
-      <p class="skill-label" id="q-skill"></p>
+      <p class="skill-label" id="q-skill" tabindex="-1"></p>
       <p class="stem" id="q-stem"></p>
+      <details id="q-data" class="question-data" hidden>
+        <summary>Example data</summary>
+        <pre class="code fixture" id="q-fixture" tabindex="0" aria-label="Example data rows"></pre>
+      </details>
       <pre class="code" id="q-code"></pre>
       <p class="prompt" id="q-prompt"></p>
+      <p class="meta output-key" id="q-output-key" hidden>In the choices, / marks a new output line.</p>
       <div id="q-options"></div>
       <div class="feedback" id="q-feedback" hidden></div>
       <button class="btn" id="q-next" hidden>Next question</button>
@@ -60,6 +76,7 @@
 
   <!-- 3. RESULT -->
   <section class="screen" id="screen-result">
+    <p class="label">Sample result</p>
     <div class="hero">
       <div class="hero-num" id="r-mean"></div>
       <div class="hero-side" id="r-side"></div>
@@ -79,7 +96,7 @@
         <span class="blocks-label" id="r-blocks-label"></span>
       </div>
       <p class="meta" id="r-meta"></p>
-      <button class="btn" id="btn-open-gap">Start</button>
+      <button class="btn" id="btn-open-gap">See gap details</button>
     </div>
 
     <div class="after-block">
@@ -87,7 +104,7 @@
       <div class="list" id="r-after"></div>
     </div>
 
-    <div class="links"><button class="link" id="btn-report">Full report</button></div>
+    <div class="links result-links"><button class="link" id="btn-report">Full report</button><button class="link" id="btn-result-home">Choose a practice skill</button></div>
     <div class="lattice" aria-hidden="true"></div>
   </section>
 
@@ -107,7 +124,7 @@
       <p class="body" id="g-focus"></p>
       <p class="label spaced">The action</p>
       <p class="action" id="g-action"></p>
-      <button class="btn" id="btn-gap-start">Start the 6 questions</button>
+      <button class="btn" id="btn-gap-start">Choose a practice skill</button>
     </div>
 
     <div class="links"><button class="link" id="btn-gap-back">Back to the result</button></div>
@@ -116,6 +133,7 @@
 
   <!-- 5. REPORT -->
   <section class="screen dense" id="screen-report">
+    <p class="label">Sample report</p>
     <h1 class="title" id="p-id"></h1>
     <p class="meta" id="p-meta"></p>
 
@@ -135,6 +153,10 @@
 
 </main>
 <script src="data.js"></script>
+<script src="practice-prg.js"></script>
+<script src="practice-dbs.js"></script>
+<script src="practice-mth.js"></script>
+<script src="practice-aim.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
