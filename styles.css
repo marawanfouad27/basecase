@@ -80,7 +80,7 @@ body{
 .smallprint{font-size:11.5px;line-height:1.6;color:var(--muted);margin:var(--s4) 0 0}
 
 /* hero */
-.hero{display:flex;align-items:flex-start;gap:var(--s3);margin:0 0 var(--s5)}
+.hero{display:flex;align-items:flex-start;gap:var(--s3);margin:var(--s5) 0 var(--s5)}
 .hero-num{font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:.95;color:var(--ink)}
 .hero-side{font-size:13px;line-height:1.45;color:var(--muted);padding-top:var(--s1)}
 
