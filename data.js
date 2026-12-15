@@ -262,114 +262,198 @@ window.DATA = {
  "chain_note": "Nothing behind Loops is below the line: Variables & Data Types sits at 0.93 and Conditional Statements (if/else) at 0.85. So the chain starts here, and every skill below it sits on the one above.",
  "outside_note": "Outside this chain: Database Normalization (1NF-3NF) 0.54 and Probability & Bayes Theorem 0.59 are gaps too, and neither has anything below it under the line.",
  "start_why": "The chain starts here: three of your six gaps sit above it, and nothing behind it is under the line.",
- "bank": {
-  "questions": 6,
-  "minutes": 12
- },
  "check": {
   "questions": 3,
   "minutes": 5
  },
- "questions": [
-  {
-   "id": "PRG_04_Q1",
-   "skill": "PRG_04",
-   "level": 2,
-   "difficulty_b": -0.18,
-   "expected_sec": 93,
-   "stem": "A for loop counts from 0.",
-   "code": "for i in range(3):\n    print(i)",
-   "prompt": "What does it print?",
-   "options": [
-    {
-     "text": "0 1 2",
-     "correct": true,
-     "why": "range(3) gives 0, 1 and 2: it starts at 0 and stops before 3."
-    },
-    {
-     "text": "1 2 3",
-     "correct": false,
-     "why": "You started the counter at 1. range(3) starts at 0, so the first value printed is 0."
-    },
-    {
-     "text": "0 1 2 3",
-     "correct": false,
-     "why": "You counted the stop value in. range(3) stops before 3, so 3 is never printed."
-    },
-    {
-     "text": "0 1",
-     "correct": false,
-     "why": "You stopped one early. The loop runs three times: 0, 1 and 2."
-    }
-   ]
-  },
-  {
-   "id": "PRG_04_Q2",
-   "skill": "PRG_04",
-   "level": 2,
-   "difficulty_b": -0.1,
-   "expected_sec": 103,
-   "stem": "Same loop, with a start and an end.",
-   "code": "for i in range(1, 5):\n    print(i)",
-   "prompt": "How many lines does it print, and what is the last one?",
-   "options": [
-    {
-     "text": "4 lines, the last is 4",
-     "correct": true,
-     "why": "range(1, 5) starts at 1 and stops before 5, so it prints 1, 2, 3, 4."
-    },
-    {
-     "text": "5 lines, the last is 5",
-     "correct": false,
-     "why": "You counted the stop value in. The second number is where it stops, not a value it prints."
-    },
-    {
-     "text": "4 lines, the last is 5",
-     "correct": false,
-     "why": "Four lines is right, but the last value is 4: the loop stops before 5."
-    },
-    {
-     "text": "3 lines, the last is 3",
-     "correct": false,
-     "why": "You dropped one at each end. It starts at 1 and runs to 4: four lines."
-    }
-   ]
-  },
-  {
-   "id": "PRG_04_Q3",
-   "skill": "PRG_04",
-   "level": 2,
-   "difficulty_b": -0.02,
-   "expected_sec": 112,
-   "stem": "The counter is used inside the loop.",
-   "code": "total = 0\nfor i in range(4):\n    total = total + i\nprint(total)",
-   "prompt": "What does it print?",
-   "options": [
-    {
-     "text": "6",
-     "correct": true,
-     "why": "The loop runs for i = 0, 1, 2, 3, so total is 0 + 1 + 2 + 3 = 6."
-    },
-    {
-     "text": "10",
-     "correct": false,
-     "why": "You added 4 as well. range(4) stops before 4, so the last value of i is 3."
-    },
-    {
-     "text": "3",
-     "correct": false,
-     "why": "You left out the first pass. i = 0 adds nothing, but 1, 2 and 3 still add up to 6."
-    },
-    {
-     "text": "4",
-     "correct": false,
-     "why": "That is the number of passes, not the sum of the counter."
-    }
-   ]
-  }
- ],
  "meta": {
   "source": "Masar-project-files-Version-3 (dataset, model, gap engine, report)",
   "gap_engine": "detect_gaps.py, gap line 0.60, heuristic blame"
+ },
+ "catalog": {
+  "tracks": [
+   {
+    "id": "PRG",
+    "name": "Programming & Data Structures",
+    "skills": [
+     "PRG_01",
+     "PRG_02",
+     "PRG_03",
+     "PRG_04",
+     "PRG_05",
+     "PRG_06",
+     "PRG_07",
+     "PRG_08",
+     "PRG_09",
+     "PRG_10"
+    ]
+   },
+   {
+    "id": "DBS",
+    "name": "Databases & SQL",
+    "skills": [
+     "DBS_01",
+     "DBS_02",
+     "DBS_03",
+     "DBS_04",
+     "DBS_05",
+     "DBS_06"
+    ]
+   },
+   {
+    "id": "MTH",
+    "name": "Math & Statistics",
+    "skills": [
+     "MTH_01",
+     "MTH_02",
+     "MTH_03",
+     "MTH_04"
+    ]
+   },
+   {
+    "id": "AIM",
+    "name": "AI & Machine Learning",
+    "skills": [
+     "AIM_01",
+     "AIM_02",
+     "AIM_03",
+     "AIM_04",
+     "AIM_05",
+     "AIM_06"
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "PRG_01",
+    "name": "Variables & Data Types",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_02",
+    "name": "Operators & Boolean Logic",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_03",
+    "name": "Conditional Statements (if/else)",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_04",
+    "name": "Loops & Iteration (for/while)",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_05",
+    "name": "Arrays & Lists",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_06",
+    "name": "Functions, Scope & Parameters",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_07",
+    "name": "Recursion & Call Stack",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_08",
+    "name": "Object-Oriented Programming (OOP)",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_09",
+    "name": "Complexity Analysis (Big-O)",
+    "track": "PRG"
+   },
+   {
+    "id": "PRG_10",
+    "name": "Trees, Graphs & Traversals",
+    "track": "PRG"
+   },
+   {
+    "id": "DBS_01",
+    "name": "Relational Model & ERD Basics",
+    "track": "DBS"
+   },
+   {
+    "id": "DBS_02",
+    "name": "Database Normalization (1NF-3NF)",
+    "track": "DBS"
+   },
+   {
+    "id": "DBS_03",
+    "name": "Basic SQL (SELECT, WHERE, ORDER)",
+    "track": "DBS"
+   },
+   {
+    "id": "DBS_04",
+    "name": "Aggregations & Grouping",
+    "track": "DBS"
+   },
+   {
+    "id": "DBS_05",
+    "name": "SQL Joins & Subqueries",
+    "track": "DBS"
+   },
+   {
+    "id": "DBS_06",
+    "name": "Indexing & Query Optimization",
+    "track": "DBS"
+   },
+   {
+    "id": "MTH_01",
+    "name": "Linear Algebra (Vectors & Matrices)",
+    "track": "MTH"
+   },
+   {
+    "id": "MTH_02",
+    "name": "Descriptive Statistics & Distributions",
+    "track": "MTH"
+   },
+   {
+    "id": "MTH_03",
+    "name": "Probability & Bayes Theorem",
+    "track": "MTH"
+   },
+   {
+    "id": "MTH_04",
+    "name": "Calculus Basics (Gradients & Loss)",
+    "track": "MTH"
+   },
+   {
+    "id": "AIM_01",
+    "name": "Data Cleaning & Preprocessing",
+    "track": "AIM"
+   },
+   {
+    "id": "AIM_02",
+    "name": "Train/Test Split & Data Leakage",
+    "track": "AIM"
+   },
+   {
+    "id": "AIM_03",
+    "name": "Supervised Learning (Reg. & Class.)",
+    "track": "AIM"
+   },
+   {
+    "id": "AIM_04",
+    "name": "Model Evaluation Metrics",
+    "track": "AIM"
+   },
+   {
+    "id": "AIM_05",
+    "name": "Overfitting, Underfitting & Tuning",
+    "track": "AIM"
+   },
+   {
+    "id": "AIM_06",
+    "name": "Tree Ensembles (RF / XGBoost)",
+    "track": "AIM"
+   }
+  ]
  }
 };
