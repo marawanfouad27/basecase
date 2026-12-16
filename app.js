@@ -365,16 +365,31 @@
 
     var gaps = $("p-gaps");
     gaps.innerHTML = "";
+    var line60 = Math.round(S.gap_line * 100) + "% line";
+    var withCause = D.gaps.filter(function (g) { return g.cause; }).length;
+    var sum = document.createElement("div");
+    sum.className = "gap-summary";
+    sum.textContent = withCause + " of the " + D.gaps.length +
+      " gaps sit on another skill that is under the line" +
+      (withCause === D.gaps.length ? "." :
+        "; the other " + (D.gaps.length - withCause) + " have nothing under them and are down on their own.");
+    gaps.appendChild(sum);
     D.gaps.forEach(function (g) {
       var line = document.createElement("div");
       line.className = "skill-line gap";
       var sid = document.createElement("span"); sid.className = "sid"; sid.textContent = g.skill;
-      var nm = document.createElement("span"); nm.className = "sname";
-      nm.textContent = g.name + (g.cause
+      var nm = document.createElement("span"); nm.className = "sname"; nm.textContent = g.name;
+      var sits = document.createElement("span"); sits.className = "gap-sits";
+      sits.textContent = g.cause
         ? " \u2014 sits on " + g.cause.name + " " + m(g.cause.mastery)
-        : " \u2014 nothing measurable behind it");
+        : " \u2014 nothing measurable behind it";
+      nm.appendChild(sits);
+      var cause = document.createElement("span"); cause.className = "gap-cause";
+      cause.textContent = g.cause
+        ? "sits on " + g.cause.name + " at " + m(g.cause.mastery) + ", which is under the " + line60
+        : "nothing under it is under the line, so this one is down on its own";
       var val = document.createElement("span"); val.className = "sval"; val.textContent = m(g.mastery);
-      line.appendChild(sid); line.appendChild(nm); line.appendChild(val);
+      line.appendChild(sid); line.appendChild(nm); line.appendChild(cause); line.appendChild(val);
       gaps.appendChild(line);
     });
 
