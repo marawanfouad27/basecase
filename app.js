@@ -425,4 +425,7 @@
   renderGap();
   renderReport();
   show("screen-start");
+
+  /* the desktop sidebar switches views without touching the round in progress */
+  window.__show = show;
 })();
