@@ -9,6 +9,16 @@
 <body>
 <main id="app">
 
+  <aside class="sidebar" aria-label="Sections">
+    <p class="side-brand">Basecase</p>
+    <nav class="side-nav">
+      <a class="side-link" href="#screen-start">Practice</a>
+      <a class="side-link" href="#screen-gap">Gaps</a>
+      <a class="side-link" href="#screen-report">Report</a>
+    </nav>
+    <p class="side-foot">Demo student<br>Sample data only</p>
+  </aside>
+
   <div class="topbar">
     <span class="brand">Basecase</span>
     <span class="crumb" id="crumb">S169 &middot; Start</span>
@@ -158,5 +168,39 @@
 <script src="practice-mth.js"></script>
 <script src="practice-aim.js"></script>
 <script src="app.js"></script>
+<script>
+/* desktop sidebar navigation: the links point at the three rows on the page */
+(function () {
+  var links = [].slice.call(document.querySelectorAll(".side-link"));
+  if (!links.length) return;
+  function active() { var a = document.querySelector(".screen.active"); return a ? a.id : null; }
+  function scrollTo(id) { var t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  links.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = (a.getAttribute("href") || "").replace("#", "");
+      if (!document.getElementById(id)) return;
+      var cur = active();
+      e.preventDefault();
+      if (!cur || cur === "screen-start") { scrollTo(id); return; }
+      if (id === "screen-start") {
+        var seq = cur === "screen-question" ? ["btn-q-home"]
+                : cur === "screen-result" ? ["btn-result-home"]
+                : cur === "screen-gap" ? ["btn-gap-start"]
+                : cur === "screen-report" ? ["btn-report-back", "btn-result-home"]
+                : [];
+        (function step() {
+          if (!seq.length) return;
+          var b = document.getElementById(seq.shift());
+          if (b) { b.click(); setTimeout(step, 60); }
+        })();
+        return;
+      }
+      if (cur === "screen-result" && id === "screen-gap") { var g = document.getElementById("btn-open-gap"); if (g) g.click(); return; }
+      if (cur === "screen-result" && id === "screen-report") { var r = document.getElementById("btn-report"); if (r) r.click(); return; }
+      /* mid-round: the row is not on screen, stay where the user is */
+    });
+  });
+})();
+</script>
 </body>
 </html>
